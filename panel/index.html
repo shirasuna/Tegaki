@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Tegaki</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="toolbar">
+    <div class="grp" id="tools">
+      <button data-tool="select" title="選択 (V)　クリックで選ぶ／何もない所からドラッグして囲むと複数選択（Shift で追加）／ドラッグで移動／四角いハンドルで変形／色・太さを変更／Delete で削除／Ctrl+A で全選択"><svg viewBox="0 0 20 20"><path d="M5 3l10 7-4.5 1 2.5 5-2 1-2.5-5L5 15z"/></svg></button>
+      <button data-tool="pen" title="ペン (B)"><svg viewBox="0 0 20 20"><path d="M3 17l1.2-4.2L14 3l3 3-9.8 9.8z"/></svg></button>
+      <button data-tool="marker" title="マーカー (M)"><svg viewBox="0 0 20 20"><path d="M6 13l-2 4h5l1-1"/><path d="M6 13l8-9 4 4-9 8z" class="fill"/></svg></button>
+      <button data-tool="arrow" title="矢印 (A)"><svg viewBox="0 0 20 20"><path d="M4 16L16 4M9 4h7v7"/></svg></button>
+      <button data-tool="rect" title="四角 (R)"><svg viewBox="0 0 20 20"><rect x="3.5" y="5" width="13" height="10"/></svg></button>
+      <button data-tool="ellipse" title="丸 (O)"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="7" ry="5.5"/></svg></button>
+      <button data-tool="text" title="文字 (T)　クリックで入力／既存の文字はドラッグで移動"><svg viewBox="0 0 20 20"><path d="M4 6V4h12v2M10 4v12M7.5 16h5"/></svg></button>
+      <button data-tool="eraser" title="消しゴム (E)　なぞった線を消す"><svg viewBox="0 0 20 20"><path d="M8 16l-4.5-4.5 8-8 5 5L9 16zM8 16h9M7 8l5 5"/></svg></button>
+    </div>
+    <div class="grp" id="colors">
+      <button class="sw" data-color="#ff3b30" style="--c:#ff3b30" title="赤"></button>
+      <button class="sw" data-color="#ffd60a" style="--c:#ffd60a" title="黄"></button>
+      <button class="sw" data-color="#30d158" style="--c:#30d158" title="緑"></button>
+      <button class="sw" data-color="#0a84ff" style="--c:#0a84ff" title="青"></button>
+      <button class="sw" data-color="#ffffff" style="--c:#ffffff" title="白"></button>
+      <button class="sw" data-color="#000000" style="--c:#000000" title="黒"></button>
+      <input type="color" id="customColor" value="#ff7ad9" title="好きな色">
+    </div>
+    <div class="grp">
+      <input type="range" id="size" min="1" max="40" value="6" title="太さ / 文字サイズ">
+      <span id="sizeDot"><i></i></span>
+    </div>
+    <div class="grp">
+      <button id="undo" title="元に戻す (Ctrl+Z)"><svg viewBox="0 0 20 20"><path d="M7 4L3 8l4 4M3 8h9a5 5 0 010 10H8"/></svg></button>
+      <button id="redo" title="やり直す (Ctrl+Shift+Z)"><svg viewBox="0 0 20 20"><path d="M13 4l4 4-4 4M17 8H8a5 5 0 000 10h4"/></svg></button>
+      <button id="clear" title="このフレームの指示を全部消す"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/></svg></button>
+    </div>
+    <div class="grp">
+      <button id="zoomOut" title="縮小 (-)"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M6.5 9h5"/></svg></button>
+      <button id="zoomFit" class="txt" title="全体表示に戻す (0)　ホイールで拡大縮小／Space+ドラッグ か 中ボタンドラッグで移動">100%</button>
+      <button id="zoomIn" title="拡大 (+)"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M6.5 9h5M9 6.5v5"/></svg></button>
+    </div>
+  </div>
+
+  <div id="stageWrap">
+    <div id="stage">
+      <img id="frameImg" alt="" draggable="false">
+    </div>
+    <canvas id="cv"></canvas>
+    <div id="empty">コンポジションを開くと、ここに現在のフレームが表示されます</div>
+    <div id="banner"></div>
+    <div id="busy"></div>
+    <div id="hud"></div>
+  </div>
+
+  <div id="memoBar">
+    <input id="memo" type="text" placeholder="このフレームへのメモ（タイムラインのマーカー名にもなります）">
+    <label class="spanBox" title="この指示を何フレーム表示するか（「AEに表示」と、パネルの薄い表示に効きます）。空欄＝次の指示か自分のマーカーまで／1＝このフレームだけ">表示<input id="span" type="text" inputmode="numeric" maxlength="5" placeholder="次まで">f</label>
+    <button id="done" class="txt" title="この指示を対応済みにする（もう一度押すと未対応に戻る）">✓ 済</button>
+  </div>
+
+  <div id="tlBar">
+    <button id="prev" title="前の指示へ ( [ )"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>
+    <canvas id="tl" title=""></canvas>
+    <button id="next" title="次の指示へ ( ] )"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button>
+    <div id="tlTip"></div>
+  </div>
+
+  <div id="bars">
+    <div class="row">
+      <span class="cap rowcap">絵</span>
+      <div class="set">
+        <button id="refresh" title="いまのフレームの絵を取り直す"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 11-2-4.5M16 3v4h-4"/></svg></button>
+        <label title="フレームを移動したら自動で絵を取り直す"><input type="checkbox" id="optAuto">自動更新</label>
+        <label title="32bit のプロジェクトやリニア設定のプロジェクトでは、取り込んだ絵が暗くなるので明るく補正します。自動＝プロジェクトの設定を見て判断／補正する＝リニアとして強めに補正／補正しない＝そのまま">明るさ<select id="optGamma"><option value="auto">自動</option><option value="on">補正する</option><option value="off">補正しない</option></select></label>
+      </div>
+      <span class="sep"></span>
+      <div class="set">
+        <label title="フレーム番号を絵の左下に表示し、書き出す画像にも入れる（絵の左下と、下の帯）"><input type="checkbox" id="optCapFrame">フレーム番号</label>
+        <label title="タイムコード（時:分:秒:フレーム）を絵の左下に表示し、書き出す画像にも入れる（絵の左下と、下の帯）"><input type="checkbox" id="optCapTime">タイムコード</label>
+        <label title="いまの日時を絵の左下に表示し、書き出す画像にも入れる（絵の左下と、下の帯）"><input type="checkbox" id="optCapDate">日時</label>
+      </div>
+      <span class="spacer"></span>
+      <div class="set status">
+        <span id="frameLabel">–</span>
+        <span id="saveState"></span>
+      </div>
+    </div>
+    <div class="row">
+      <span class="cap rowcap">指示</span>
+      <div class="set">
+        <label title="指示のあるフレームにコンポマーカーを置く（AE の J / K キーでも移動できます）"><input type="checkbox" id="optMarkers">マーカー</label>
+        <label title="指示を AE のビューアにも自動で表示します。ガイドレイヤー 1 枚だけ追加され、各指示は次の指示か、自分で打った次のマーカーまで表示されます（最終レンダリングには出ません）"><input type="checkbox" id="optOverlay">AEに表示</label>
+        <label title="タイムライン・前後ジャンプ・「全指示を書き出し」を、まだ対応していない指示だけにする"><input type="checkbox" id="optOpenOnly">未対応のみ</label>
+        <label title="文字のまわりに、読みやすくするためのフチ（白い文字なら黒、黒い文字なら白）を付ける。外すと文字の色だけになります"><input type="checkbox" id="optOutline">文字のフチ</label>
+      </div>
+      <span class="spacer"></span>
+      <div class="set">
+        <button id="importNotes" class="txt" title="別の場所にある指示ファイル（.aenotes.json）を選んで、このプロジェクトに読み込む。同じ名前のコンポに入ります">指示を読み込み</button>
+        <button id="copyNote" class="txt" title="このフレームの指示をコピー (Ctrl+C)。選択ツールで何か選んでいる時はそれだけ。Ctrl+X で切り取り（＝移動）">コピー</button>
+        <button id="pasteNote" class="txt" title="コピーした指示を今のフレームに貼り付け (Ctrl+V)。別のフレーム・別のコンポにも貼れます">貼り付け</button>
+        <button id="delNote" class="txt" title="このフレームの指示（描き込みとメモ）を消す。Ctrl+Z で戻せます">指示を削除</button>
+        <button id="delAll" class="txt" title="このコンポの指示をすべて消す（パネルが置いたマーカーと AE 表示も消えます。自分で打ったマーカーは残ります）">全指示を削除</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="cap rowcap">書き出し</span>
+      <div class="set">
+        <label title="背景なし（描き込みだけ・コンポと同じサイズ）で書き出す。他の素材に重ねられます。帯は付かないので、フレーム番号・タイムコード・日時も入りません"><input type="checkbox" id="optAlpha">透過PNG</label>
+        <button id="exportDir" class="txt">書き出し先</button>
+        <button id="exportDirReset" title="書き出し先を既定（プロジェクトの隣の _notes フォルダ）に戻す"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </div>
+      <span class="spacer"></span>
+      <div class="set">
+        <button id="exportOne" class="txt" title="いま表示しているフレーム 1 枚を PNG で書き出す">このフレームを書き出し</button>
+        <button id="exportAll" class="txt" title="このコンポで指示のあるフレームを全部 PNG で書き出す（「未対応のみ」がオンなら未対応だけ）">全指示を書き出し</button>
+        <button id="exportSheet" class="txt" title="全指示の画像と、それを 1 ページに並べた一覧（index.html）を書き出す。ブラウザで開けて、そこから PDF にも印刷できます">一覧を書き出し</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

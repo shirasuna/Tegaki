@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Tegaki 使い方</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 1600px; background: #f4f5f7; color: #1d2126;
+    font: 20px/1.6 "Yu Gothic UI", "Meiryo", sans-serif;
+  }
+  .page { padding: 56px 64px 64px; }
+  header { display: flex; align-items: baseline; gap: 20px; border-bottom: 4px solid #1473e6; padding-bottom: 14px; }
+  header h1 { margin: 0; font-size: 54px; letter-spacing: .02em; }
+  header .ver { font-size: 24px; color: #5b6570; }
+  header .lead { margin-left: auto; font-size: 22px; color: #3b444d; }
+  h2 { margin: 44px 0 16px; font-size: 30px; display: flex; align-items: center; gap: 12px; }
+  h2 i { font-style: normal; background: #1473e6; color: #fff; border-radius: 6px; padding: 0 12px; font-size: 22px; line-height: 36px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .card { background: #fff; border-radius: 10px; padding: 18px 22px; box-shadow: 0 1px 3px #0002; }
+  .card b.n { display: inline-block; width: 34px; height: 34px; line-height: 34px; text-align: center; border-radius: 50%; background: #1d2126; color: #fff; margin-right: 10px; font-size: 19px; }
+  .card h3 { margin: 0 0 6px; font-size: 22px; }
+  .card p { margin: 0; color: #3b444d; }
+  kbd { font: 600 17px/1 Consolas, monospace; background: #e7eaee; border: 1px solid #c5ccd4; border-bottom-width: 2px; border-radius: 5px; padding: 3px 7px; white-space: nowrap; }
+
+  .shot { position: relative; width: 1280px; margin: 0 auto; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 18px #0004; }
+  .shot img { display: block; width: 1280px; }
+  .pin {
+    position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+    background: #ffd60a; color: #000; font: 700 19px/34px "Yu Gothic UI", sans-serif; text-align: center;
+    box-shadow: 0 0 0 3px #000a, 0 2px 6px #000a;
+  }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; margin-top: 22px; }
+  .legend div { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 8px; padding: 10px 14px; box-shadow: 0 1px 3px #0002; }
+  .legend b.n { flex: none; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; background: #ffd60a; font-size: 17px; }
+  .legend span b { display: block; }
+  .legend span { color: #3b444d; }
+  .legend span b { color: #1d2126; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px #0002; }
+  th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid #e3e7ec; vertical-align: top; }
+  th { background: #1d2126; color: #fff; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  ul { margin: 0; padding-left: 1.2em; }
+  li { margin: 4px 0; }
+  .note { background: #fff8e1; border-left: 6px solid #ffb300; border-radius: 6px; padding: 14px 18px; }
+  code { font: 17px Consolas, monospace; background: #e7eaee; border-radius: 4px; padding: 1px 6px; }
+  footer { margin-top: 36px; color: #6b7480; font-size: 17px; text-align: right; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Tegaki</h1><span class="ver">v1.1.0　使い方</span>
+  <span class="lead">After Effects の画面に、レイヤーを汚さず手書きで指示を書き込むパネル</span>
+</header>
+
+<h2><i>1</i>インストール（Windows）</h2>
+<div class="cols">
+  <div class="card"><h3><b class="n">1</b>解凍する</h3><p>受け取った <code>Tegaki_v1.1.0.zip</code> を好きな場所に解凍します。</p></div>
+  <div class="card"><h3><b class="n">2</b>install.bat を実行</h3><p>フォルダの中の <code>install.bat</code> をダブルクリックします。外すときは <code>uninstall.bat</code>。</p></div>
+  <div class="card"><h3><b class="n">3</b>AE を再起動して開く</h3><p><b>ウィンドウ ＞ エクステンション ＞ Tegaki</b> を選びます。コンポビューアの隣にドッキングすると使いやすいです。</p></div>
+</div>
+
+<h2><i>2</i>画面の見かた</h2>
+<div class="shot">
+  <img src="panel.png" alt="">
+  <span class="pin" style="left:122px;top:45px">1</span>
+  <span class="pin" style="left:330px;top:45px">2</span>
+  <span class="pin" style="left:590px;top:45px">3</span>
+  <span class="pin" style="left:697px;top:45px">4</span>
+  <span class="pin" style="left:300px;top:200px">5</span>
+  <span class="pin" style="left:312px;top:567px">6</span>
+  <span class="pin" style="left:700px;top:609px">7</span>
+  <span class="pin" style="left:1196px;top:585px">8</span>
+  <span class="pin" style="left:322px;top:640px">9</span>
+  <span class="pin" style="left:760px;top:672px">10</span>
+  <span class="pin" style="left:600px;top:705px">11</span>
+  <span class="pin" style="left:600px;top:738px">12</span>
+</div>
+<div class="legend">
+  <div><b class="n">1</b><span><b>ツール</b>選択・ペン・マーカー・矢印・四角・丸・文字・消しゴム</span></div>
+  <div><b class="n">2</b><span><b>色と太さ</b>色を選び、スライダーで線の太さ（文字なら大きさ）を決めます</span></div>
+  <div><b class="n">3</b><span><b>取り消し・やり直し・ごみ箱</b>ごみ箱は、いまのフレームの指示を消します</span></div>
+  <div><b class="n">4</b><span><b>拡大・縮小</b>真ん中の「100%」を押すと全体表示に戻ります</span></div>
+  <div><b class="n">5</b><span><b>絵と書き込み</b>AE の現在フレームが映ります。この上に直接描きます</span></div>
+  <div><b class="n">6</b><span><b>フレーム番号・タイムコード・日時</b>「絵」の行のチェックで出し入れ。書き出す画像にも入ります</span></div>
+  <div><b class="n">7</b><span><b>メモ</b>そのフレームへの一言。タイムラインのマーカー名にもなります</span></div>
+  <div><b class="n">8</b><span><b>表示フレーム数と「済」</b>空欄＝次の指示まで表示。「済」で対応済みにします</span></div>
+  <div><b class="n">9</b><span><b>ミニタイムライン</b>赤＝未対応、緑＝対応済み、◆点線＝自分で打ったマーカー、白線＝現在位置</span></div>
+  <div><b class="n">10</b><span><b>「絵」の行</b>絵の取り直し・自動更新・明るさ補正（32bit など）と、フレーム番号／タイムコード／日時の表示</span></div>
+  <div><b class="n">11</b><span><b>「指示」の行</b>マーカー／AEに表示／未対応のみ／文字のフチ、指示の読み込み・コピー・貼り付け・削除</span></div>
+  <div><b class="n">12</b><span><b>「書き出し」の行</b>透過PNG と書き出し先、このフレーム／全指示／一覧の書き出し</span></div>
+</div>
+
+<h2><i>3</i>基本の流れ</h2>
+<div class="cols">
+  <div class="card"><h3><b class="n">1</b>フレームへ移動</h3><p>AE のタイムラインで直したいフレームに合わせます。パネルの絵が自動で切り替わります。</p></div>
+  <div class="card"><h3><b class="n">2</b>描く・書く</h3><p>ペンで囲む、矢印で指す、文字で書く。必要ならメモ欄に一言。描いた瞬間に保存されます。</p></div>
+  <div class="card"><h3><b class="n">3</b>次の指示へ</h3><p><kbd>[</kbd> <kbd>]</kbd> か ◀ ▶ で前後の指示へ。ミニタイムラインのクリックでも移動できます。</p></div>
+  <div class="card"><h3><b class="n">4</b>対応したら「済」</h3><p>直し終わった指示は消さずに「済」に。「未対応のみ」で残りだけを回れます。</p></div>
+  <div class="card"><h3><b class="n">5</b>書き出して渡す</h3><p>「一覧を書き出し」で、全指示の画像と一覧ページができます。ブラウザから PDF にもできます。</p></div>
+  <div class="card"><h3><b class="n">6</b>AE のビューアにも出す</h3><p>「AEに表示」をオンにすると、ガイドレイヤー 1 枚で AE 上にも指示が出ます（最終レンダリングには出ません）。</p></div>
+</div>
+
+<h2><i>4</i>ツールとショートカット</h2>
+<div class="two">
+  <table>
+    <tr><th>ツール</th><th>キー</th><th>使い方</th></tr>
+    <tr><td>選択</td><td><kbd>V</kbd></td><td>クリックで選ぶ。ドラッグで移動、四角いハンドルで変形。色・太さの変更、<kbd>Delete</kbd> で削除</td></tr>
+    <tr><td>ペン</td><td><kbd>B</kbd></td><td>手書き。ペンタブの筆圧に対応</td></tr>
+    <tr><td>マーカー</td><td><kbd>M</kbd></td><td>半透明の太い線</td></tr>
+    <tr><td>矢印</td><td><kbd>A</kbd></td><td>ドラッグした方向に矢印</td></tr>
+    <tr><td>四角 / 丸</td><td><kbd>R</kbd> <kbd>O</kbd></td><td>ドラッグで描く。<kbd>Shift</kbd> で正方形・正円</td></tr>
+    <tr><td>文字</td><td><kbd>T</kbd></td><td>クリックして入力、<kbd>Enter</kbd> で確定。既存の文字はクリックで編集、ドラッグで移動</td></tr>
+    <tr><td>消しゴム</td><td><kbd>E</kbd></td><td>なぞった線・図形・文字を消す</td></tr>
+  </table>
+  <table>
+    <tr><th>操作</th><th>キー</th></tr>
+    <tr><td>取り消し / やり直し</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd>　/　<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr>
+    <tr><td>前 / 次の指示へ</td><td><kbd>[</kbd>　/　<kbd>]</kbd></td></tr>
+    <tr><td>1 フレーム移動</td><td><kbd>←</kbd> <kbd>→</kbd>（<kbd>Shift</kbd> で 10 フレーム）</td></tr>
+    <tr><td>コピー / 切り取り / 貼り付け</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd>　/　<kbd>X</kbd>　/　<kbd>V</kbd></td></tr>
+    <tr><td>拡大 / 縮小 / 全体表示</td><td>ホイール、<kbd>+</kbd> <kbd>-</kbd>　/　<kbd>0</kbd></td></tr>
+    <tr><td>表示位置の移動</td><td><kbd>Space</kbd>+ドラッグ、中ボタンドラッグ</td></tr>
+  </table>
+</div>
+<p style="margin:12px 4px 0;color:#5b6570">ショートカットは、パネルを一度クリックしてから使えます。取り消しはパネル内の描き込みだけに効きます。</p>
+
+<h2><i>5</i>書き出しと保存場所</h2>
+<div class="two">
+  <div class="card">
+    <h3>書き出しボタン</h3>
+    <ul>
+      <li><b>このフレームを書き出し</b>：いまのフレーム 1 枚を PNG に</li>
+      <li><b>全指示を書き出し</b>：指示のある全フレームを PNG に</li>
+      <li><b>一覧を書き出し</b>：全指示の PNG と、1 ページにまとめた <code>index.html</code></li>
+      <li><b>透過PNG</b>：オンにすると、絵なし・描き込みだけの透明な画像（他の素材に重ねる用）</li>
+    </ul>
+    <p style="margin-top:8px">画像には、絵＋描き込みに加えて、下の帯にコンポ名・メモが入ります。フレーム番号・タイムコード・日時はチェックした項目だけ入ります。</p>
+  </div>
+  <div class="card">
+    <h3>ファイルができる場所（.aep の隣の「プロジェクト名_notes」フォルダ）</h3>
+    <ul>
+      <li><code>プロジェクト名_notes/プロジェクト名.aenotes.json</code>：指示のデータ本体</li>
+      <li><code>プロジェクト名_notes/コンポ名/export_日時/</code>：書き出した画像と一覧</li>
+      <li><code>プロジェクト名_notes/コンポ名/overlay/</code>：「AEに表示」用の画像</li>
+      <li><code>プロジェクト名_notes/backup/</code>：自動バックアップ</li>
+    </ul>
+    <p style="margin-top:8px">プロジェクトを人に渡すときは、<code>_notes</code> フォルダも一緒に渡すと指示が引き継がれます。書き出し先は「書き出し先」ボタンで変えられます。</p>
+  </div>
+</div>
+
+<h2><i>6</i>知っておくと便利なこと</h2>
+<div class="two">
+  <div class="card">
+    <ul>
+      <li>指示は<b>コンポごとに別々</b>です。プリコンポの指示は、そのプリコンポを開くと出ます。</li>
+      <li><b>自分で打ったマーカー</b>は区切りとして扱われ、書き換えも削除もされません。</li>
+      <li>指示は、次の指示か自分のマーカーまで続けて<b>薄く表示</b>されます。そのフレームだけにしたいときは「表示」に 1 を入れます。</li>
+      <li>AE が日本語なら日本語、それ以外は英語で表示されます。</li>
+    </ul>
+  </div>
+  <div class="note">
+    <b>注意</b>
+    <ul>
+      <li>プロジェクトが未保存のあいだは、指示もファイルに保存されません。先に AE のプロジェクトを保存してください。</li>
+      <li>「全指示を削除」は取り消せません（直前の状態はバックアップに残ります）。</li>
+      <li>コンポを複製しても、指示は複製先に引き継がれません。</li>
+      <li>Windows 専用です。</li>
+    </ul>
+  </div>
+</div>
+
+<footer>Tegaki v1.1.0</footer>
+</div>
+</body>
+</html>
